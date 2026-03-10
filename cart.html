@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cart - Fresh Mart</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 class="title">🛒 Your Cart</h1>
+
+<div id="cartItems" class="products"></div>
+
+<h2 id="total" class="total"></h2>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.getElementById("cartItems");
+const totalBox = document.getElementById("total");
+
+function displayCart(){
+
+container.innerHTML="";
+
+let total = 0;
+
+if(cart.length === 0){
+
+container.innerHTML="<h2>Your cart is empty</h2>";
+totalBox.innerHTML="";
+return;
+
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price * (item.qty || 1);
+
+container.innerHTML += `
+
+<div class="product">
+
+<img src="${item.img || 'https://source.unsplash.com/300x200/?grocery'}">
+
+<h3>${item.name}</h3>
+
+<p class="price">₹${item.price}</p>
+
+<div class="cart-controls">
+
+<button onclick="changeQty(${index},-1)">-</button>
+
+<span>${item.qty || 1}</span>
+
+<button onclick="changeQty(${index},1)">+</button>
+
+</div>
+
+<button onclick="removeItem(${index})" class="remove">Remove</button>
+
+</div>
+
+`;
+
+});
+
+totalBox.innerHTML = "Total: ₹" + total;
+
+}
+
+function changeQty(index,change){
+
+if(!cart[index].qty){
+
+cart[index].qty = 1;
+
+}
+
+cart[index].qty += change;
+
+if(cart[index].qty <= 0){
+
+cart.splice(index,1);
+
+}
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

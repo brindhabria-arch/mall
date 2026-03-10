@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fresh Mart Categories</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<h1 class="title">Grocery Categories</h1>
+
+<!-- CATEGORY SECTION -->
+
+<div class="category-grid">
+
+<div class="category" onclick="showCategory('fruits')">
+<img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf">
+<p>Fruits & Vegetables</p>
+</div>
+
+<div class="category" onclick="showCategory('dairy')">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+<p>Dairy</p>
+</div>
+
+<div class="category" onclick="showCategory('snacks')">
+<img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087">
+<p>Snacks</p>
+</div>
+
+<div class="category" onclick="showCategory('beverages')">
+<img src="https://images.unsplash.com/photo-1551024709-8f23befc6d94">
+<p>Beverages</p>
+</div>
+
+</div>
+
+<!-- PRODUCTS WILL APPEAR HERE -->
+
+<h2 class="title">Products</h2>
+
+<div id="categoryProducts" class="product-grid"></div>
+
+</body>
+</html>

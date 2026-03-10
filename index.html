@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Mart - Grocery Delivery</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+<h2 class="logo">Fresh Mart</h2>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="categories.html">Categories</a>
+<a href="offers.html">Offers</a>
+<a href="cart.html">Cart 🛒</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="slider">
+
+<div class="slides">
+
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=60">
+
+<img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1200&q=60">
+
+<img src="https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=1200&q=60">
+
+</div>
+
+</div>
+<input type="text" placeholder="Search groceries..." class="search">
+</header>
+
+<section class="hero">
+<h1>Fresh Groceries Delivered in 10 Minutes</h1>
+<p>Fast delivery • Best prices • Fresh products</p>
+</section>
+
+<section class="categories">
+
+<h2>Shop by Category</h2>
+
+<div class="category-grid">
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf">
+<p>Fruits & Vegetables</p>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+<p>Dairy & Bread</p>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087">
+<p>Snacks</p>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1551024709-8f23befc6d94">
+<p>Beverages</p>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1584467735871-bfb7a71c7a11">
+<p>Personal Care</p>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
+<p>Household</p>
+</div>
+
+</div>
+</section>
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="product-grid">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6">
+<h3>Fresh Apples</h3>
+<p>₹120</p>
+<button onclick="addToCart('Apples',120)">Add to Cart</button>
+<button onclick="addToWishlist('Apples',120)">❤️</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1586201375761-83865001e31c">
+<h3>Milk</h3>
+<p>₹60</p>
+<button onclick="addToCart('Milk',60)">Add to Cart</button>
+<button onclick="addToWishlist('Milk',60)">❤️</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1590080877777-02b4cbb5f8b3">
+<h3>Potato Chips</h3>
+<p>₹40</p>
+<button onclick="addToCart('Chips',40)">Add to Cart</button>
+<button onclick="addToWishlist('Chips',40)">❤️</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1554866585-cd94860890b7">
+<h3>Orange Juice</h3>
+<p>₹90</p>
+<button onclick="addToCart('Juice',90)">Add to Cart</button>
+<button onclick="addToWishlist('Juice',90)">❤️</button>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Fresh Mart Grocery Delivery</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fresh Mart Wishlist</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 class="title">❤️ My Wishlist</h1>
+
+<div id="wishlistItems" class="products"></div>
+
+<script>
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const container = document.getElementById("wishlistItems");
+
+function displayWishlist(){
+
+container.innerHTML="";
+
+if(wishlist.length === 0){
+
+container.innerHTML="<h2>Your wishlist is empty</h2>";
+
+return;
+
+}
+
+wishlist.forEach((item,index)=>{
+
+container.innerHTML += `
+
+<div class="product">
+
+<img src="${item.img || 'https://source.unsplash.com/300x200/?grocery'}">
+
+<h3>${item.name}</h3>
+
+<p class="price">₹${item.price}</p>
+
+<div class="buttons">
+
+<button onclick="moveToCart(${index})">Add to Cart 🛒</button>
+
+<button onclick="removeItem(${index})">Remove ❌</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function removeItem(index){
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+
+displayWishlist();
+
+}
+
+function moveToCart(index){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push(wishlist[index]);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+removeItem(index);
+
+}
+
+displayWishlist();
+
+</script>
+
+</body>
+</html>
